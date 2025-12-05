@@ -1,0 +1,53 @@
+package Bluecab.Bluecab_web;
+
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public class AirportBooking {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		String RequiredSection = "Add Booking New";
+		
+		//Enter user mobile number
+		String UserMobileNumber ="9045097652";
+		
+		ChromeOptions options = new ChromeOptions();
+		
+        // For Allowing the Notifications
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("profile.default_content_setting_values.notifications", 1);
+        options.setExperimentalOption("prefs", prefs);
+		WebDriver driver = new ChromeDriver(options);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+		driver.get("https://admin.indigocab.com/login");
+		driver.manage().window().maximize();
+		driver.findElement(By.cssSelector("input[placeholder='Enter mobile or email']")).sendKeys("saurabhkmr606@gmail.com");
+		driver.findElement(By.cssSelector("input[placeholder='Enter your password']")).sendKeys("saurabh62");
+		driver.findElement(By.cssSelector("button[type='submit']")).click();
+		List<WebElement> AllMenuBarSections=driver.findElements(By.cssSelector("a[class*='flex items-center gap-3 rounded-full  ']"));
+		for(int i=0;i<AllMenuBarSections.size();i++)
+		{
+			String SectionText=AllMenuBarSections.get(i).getText().trim();
+			if(SectionText.equalsIgnoreCase(RequiredSection))
+			{
+				driver.findElements(By.cssSelector("a[class*='flex items-center gap-3 rounded-full  ']")).get(i).click();
+				break;
+			}
+		}
+		driver.findElement(By.id("mobile")).sendKeys(UserMobileNumber);
+		driver.findElement(By.cssSelector("div[class*='bg-[#2B0071] w-[30px]'] img")).click();
+		driver.findElement(By.cssSelector("div[class*='flex relative  ']:nth-child(1)")).click();
+		
+
+	}
+
+}

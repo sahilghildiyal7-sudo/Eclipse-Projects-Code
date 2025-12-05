@@ -1,0 +1,22 @@
+package Bluecab.Bluecab_web;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class AirportBooking {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://admin.indigocab.com/login");
+		driver.manage().window().maximize();
+		driver.findElement(By.cssSelector("input[placeholder='Enter mobile or email']")).sendKeys("saurabhkmr606@gmail.com");
+		driver.findElement(By.cssSelector("input[placeholder='Enter your password']")).sendKeys("saurabh62");
+		driver.findElement(By.cssSelector("button[type='submit']")).click();
+		
+		
+
+	}
+
+}

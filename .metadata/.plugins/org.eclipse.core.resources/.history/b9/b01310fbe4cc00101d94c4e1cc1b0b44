@@ -1,0 +1,49 @@
+package Empedance.IPPO;
+
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class EssentialsBookings {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		//Electrical Services,AC Services,Plumbing Services
+		String RequiredBooking="Electrical Services";
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://beta.ippo.co/");
+		driver.manage().window().maximize();
+		Thread.sleep(1000);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+		driver.findElement(By.cssSelector("img[alt='profile-icon']")).click();
+		driver.findElement(By.cssSelector("p[class*='text-xs opacity-50 ']")).click();
+		driver.findElement(By.cssSelector("input[placeholder='Email or Mobile']")).sendKeys("saurabhkmr606@gmail.com");
+		driver.findElement(By.cssSelector("input[placeholder='Password']")).sendKeys("saurabh62");
+		driver.findElement(By.cssSelector("button[type='submit']")).click();
+		Thread.sleep(10000);
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		js.executeScript("window.scrollBy(0,300)");
+		Thread.sleep(3000);
+		List<WebElement> AllBookings=driver.findElements(By.cssSelector("h3[class*='text-base font-semibold ']"));
+	    for(int i=0;i<AllBookings.size();i++)
+	    {
+	    	String Booking=AllBookings.get(i).getText().trim();
+	    	if(Booking.equalsIgnoreCase(RequiredBooking))
+	    	{
+	    		driver.findElements(By.cssSelector("h3[class*='text-base font-semibold ']")).get(i).click();
+	    		break;
+	    	}
+	    }
+	    
+	    
+		
+		
+
+	}
+
+}

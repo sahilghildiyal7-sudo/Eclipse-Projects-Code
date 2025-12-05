@@ -1,0 +1,35 @@
+package Bluecab.Bluecab_web;
+
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public class AirportBooking {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		ChromeOptions options = new ChromeOptions();
+
+        // --- Allow Notifications ---
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("profile.default_content_setting_values.notifications", 1); // 1 = Allow, 2 = Block
+        options.setExperimentalOption("prefs", prefs);
+		WebDriver driver = new ChromeDriver(options);
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+		driver.get("https://admin.indigocab.com/login");
+		driver.manage().window().maximize();
+		driver.findElement(By.cssSelector("input[placeholder='Enter mobile or email']")).sendKeys("saurabhkmr606@gmail.com");
+		driver.findElement(By.cssSelector("input[placeholder='Enter your password']")).sendKeys("saurabh62");
+		driver.findElement(By.cssSelector("button[type='submit']")).click();
+		
+		
+		
+
+	}
+
+}
